@@ -18,7 +18,7 @@
     "web-vitals": "^2.1.4"
   },
   "scripts": {
-    "start": "webpack serve --mode development",
+    "start": "webpack serve --mode development --port 3009",
     "build": "webpack --mode production",
     "test": "react-scripts test",
     "eject": "react-scripts eject"

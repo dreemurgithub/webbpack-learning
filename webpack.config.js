@@ -25,12 +25,19 @@ module.exports = (env, argv) => {
       rules: [
         {
           test: /\.tsx?$/,
-          use: "ts-loader",
-          exclude: /node_modules/,
+          use: {
+            loader: "ts-loader",
+            options: {
+              configFile: "tsconfig.webpack.json",
+              transpileOnly: true,
+            },
+          },
+          exclude: [/node_modules/, /__tests__/, /\.(test|spec)\.(ts|tsx)$/],
         },
         {
           test: /\.css$/i,
           use: ["style-loader", "css-loader"],
+          exclude: [/node_modules/],
         },
         {
           test: /\.(png|svg|jpg|jpeg|gif)$/i,

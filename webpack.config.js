@@ -10,6 +10,7 @@ module.exports = (env, argv) => {
     entry: "./src/index.tsx",
     output: {
       path: path.resolve(__dirname, "dist"),
+       // { "serve": "serve dist/ -p 3010" } => server react static asset in port 3010
       filename: isProduction ? "[name].[contenthash].js" : "[name].js",
       clean: true,
       publicPath: "/",
